@@ -1,110 +1,88 @@
-using System.IO;
+using System;
 using BepInEx;
 using Fisobs.Core;
-using UnityEngine;
-using SlugBase.Features;
-using static SlugBase.Features.FeatureTypes;
+using Newtonsoft.Json;
+using RWCustom;
+using The_Matriarch.Critobs.normalfish;
+using The_Matriarch.Critobs.SillyLizard;
+using The_Matriarch.REDebug;
+using The_Matriarch.RERoomSpecificScript;
+using The_Matriarch.SpecialSlup;
 
-namespace MotherMod
+namespace The_Matriarch;
+
+[BepInPlugin(MOD_ID, MOD_ID, "0.7.2")]
+[BepInDependency("slime-cubed.slugbase")]
+[BepInDependency("customslugcatutils", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("io.github.dual.fisobs")]
+public class Plugin : BaseUnityPlugin
 {
-    [BepInPlugin(MOD_ID, "The Mother", "0.2.0")]
-    [BepInDependency("slime-cubed.slugbase")]
+	private const string MOD_ID = "reclaimingentropy";
 
-    [BepInDependency("customslugcatutils", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency("io.github.dual.fisobs")]
-    class Plugin : BaseUnityPlugin
-    {
-        private const string MOD_ID = "styxnstonez.motherscug";
+	public static BepInEx.Logging.ManualLogSource l;
 
-        public const string BREATH_SOUND = "Mother_Breath_LOOP";
+	private bool IsInit = false;
 
-        public static readonly PlayerFeature<MotherConfig> Stamina =
-            new PlayerFeature<MotherConfig>("mother/core", MotherConfig.FromJson);
+	public static readonly SlugcatStats.Name Matri = new("matriarch");
 
-        public static readonly GameFeature<float> MeanLizards = GameFloat("motherscug/mean_lizards");
+	public void OnEnable()
+	{
+		l = Logger;
+		try
+		{
+			EnableReclaimingEntropy();
+		}
+		catch (Exception e)
+		{
+			Logger.LogError("Reclaiming Entropy failed to initialize: " + e);
+		}
 
-        internal static BepInEx.Logging.ManualLogSource LogSource;
+		try
+		{
+			MotherMod.Plugin.OnEnable(Logger);
+		}
+		catch (Exception e)
+		{
+			Logger.LogError("Mother failed to initialize: " + e);
+		}
+	}
 
-        public void OnEnable()
-        {
-            LogSource = base.Logger;
+	private void EnableReclaimingEntropy()
+	{
+		On.RainWorld.OnModsInit += RainWorld_OnModsInit;
+		SaveManager.OnEnable();
+		MatriRoomSpecifics.OnEnable();
+		Saving.OnEnable();
+		DiverControl.OnEnable();
+		SlupAbilities.OnEnable();
+		DebugManager.OnEnable();
+		Graphics.OnEnable();
+		DeathFlowerGeneralStuff.OnEnable();
+		Content.Register(new nfCritob());
+		Content.Register(new SillyLizardCritob());
+		GraphicStuff.Rot.Register();
+	}
 
-            if (!ExtEnumBase.TryParse(typeof(SoundID), BREATH_SOUND, false, out _))
-            {
-                new SoundID(BREATH_SOUND, register: true);
-            }
+	private void RainWorld_OnModsInit(On.RainWorld.orig_OnModsInit orig, RainWorld self)
+	{
+		orig(self);
+		if (!IsInit)
+		{
+			Log("Reclaiming Entropy has woken up!");
+			IsInit = true;
+		}
+	}
 
-            On.RainWorld.OnModsInit += Extras.WrapInit(LoadResources);
+	public static void Log(string m)
+	{
+		Custom.LogImportant("[reclaimingentropy]", m);
+	}
 
-            StaminaSystem.Register();
-            StaminaHud.Register();
-            PredatorAI.Register();
-            MotherSprites.Register();
-            CravingsSystem.Register();
-            On.Lizard.ctor += Lizard_ctor;
-        }
-
-     
-
-        private const int VIGNETTE_SIZE = 256;
-        private const float VIGNETTE_INNER_CLEAR = 0.45f;
-        private const float VIGNETTE_OUTER_OPAQUE = 1.00f;
-
-        private void LoadResources(RainWorld rainWorld)
-        {
-            CravingsSystem.LateRegister();
-
-            MotherSprites.LoadAtlases();
-
-            if (Futile.atlasManager.GetAtlasWithName("MotherVignette") != null) return;
-
-            string path = AssetManager.ResolveFilePath("illustrations/mother_vignette.png");
-            if (File.Exists(path))
-            {
-                var fileTex = new Texture2D(2, 2, TextureFormat.ARGB32, false);
-                AssetManager.SafeWWWLoadTexture(ref fileTex, path, clampWrapMode: true, crispPixels: false);
-                Futile.atlasManager.LoadAtlasFromTexture("MotherVignette", fileTex, false);
-                return;
-            }
-
-            var tex = GenerateVignetteTexture();
-
-            Futile.atlasManager.LoadAtlasFromTexture("MotherVignette", tex, false);
-        }
-
-        private static Texture2D GenerateVignetteTexture()
-        {
-            int n = VIGNETTE_SIZE;
-            var tex = new Texture2D(n, n, TextureFormat.ARGB32, false) { wrapMode = TextureWrapMode.Clamp };
-
-            float half = (n - 1) * 0.5f;
-            var pixels = new Color[n * n];
-            for (int y = 0; y < n; y++)
-            {
-                for (int x = 0; x < n; x++)
-                {
-                    float dx = (x - half) / half;
-                    float dy = (y - half) / half;
-                    float r = Mathf.Sqrt(dx * dx + dy * dy);
-
-                    float a = Mathf.SmoothStep(0f, 1f,
-                        Mathf.InverseLerp(VIGNETTE_INNER_CLEAR, VIGNETTE_OUTER_OPAQUE, r));
-                    pixels[y * n + x] = new Color(1f, 1f, 1f, a);
-                }
-            }
-            tex.SetPixels(pixels);
-            tex.Apply(false);
-            return tex;
-        }
-
-        private void Lizard_ctor(On.Lizard.orig_ctor orig, Lizard self, AbstractCreature abstractCreature, World world)
-        {
-            orig(self, abstractCreature, world);
-
-            if (MeanLizards.TryGet(world.game, out float meanness))
-            {
-                self.spawnDataEvil = Mathf.Min(self.spawnDataEvil, meanness);
-            }
-        }
-    }
+	public static void Log(string f, object obj)
+	{
+		Log(f + " + " + (JsonConvert.SerializeObject(obj, Formatting.Indented, new JsonSerializerSettings
+		{
+			ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+		}) ?? ""));
+	}
 }
