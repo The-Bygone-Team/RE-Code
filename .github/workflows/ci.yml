@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build mod
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: The-Bygone-Team/RE-Code
+          ref: ${{ github.repository == 'The-Bygone-Team/RE-Code' && github.sha || 'main' }}
+          path: RE-Code
+
+      - uses: actions/checkout@v4
+        with:
+          repository: The-Bygone-Team/UI-Code
+          ref: ${{ github.repository == 'The-Bygone-Team/UI-Code' && github.sha || 'main' }}
+          path: UI-Code
+
+      - uses: actions/checkout@v4
+        with:
+          repository: The-Bygone-Team/RE-assets
+          ref: main
+          path: RE-assets
+
+      - uses: actions/checkout@v4
+        with:
+          repository: The-Bygone-Team/UI-Assets
+          ref: main
+          path: UI-Assets
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build RE
+        run: dotnet build RE-Code/src/Mother.csproj -c Release
+
+      - name: Build UI
+        run: dotnet build UI-Code/src/UI.csproj -c Release
+
+      - name: Assemble mod folders
+        shell: pwsh
+        run: |
+          $mods = @(
+            @{ Assets = "RE-assets/reclaimingentropy"; Name = "reclaimingentropy"; Dll = "RE-Code/src/bin/Release/net48/Mother.dll" },
+            @{ Assets = "UI-Assets/ui"; Name = "ui"; Dll = "UI-Code/src/bin/Release/net48/UI.dll" }
+          )
+          foreach ($m in $mods) {
+            $out = "artifact/$($m.Name)"
+            New-Item -ItemType Directory -Force $out | Out-Null
+            Copy-Item "$($m.Assets)/*" $out -Recurse
+            $plugins = "$out/newest/plugins"
+            New-Item -ItemType Directory -Force $plugins | Out-Null
+            Remove-Item "$plugins/*.dll" -ErrorAction SilentlyContinue
+            Copy-Item $m.Dll $plugins
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playtest-${{ github.sha }}
+          path: artifact
+          retention-days: 3
+
+  prerelease:
+    name: Publish test download
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: prerelease-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: playtest-${{ github.sha }}
+          path: artifact
+
+      - name: Replace the branch's pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          safe="${BRANCH//\//-}"
+          tag="build-$safe"
+          short="${GITHUB_SHA::7}"
+          zip_name="playtest-$safe-$short.zip"
+          (cd artifact && zip -qr "../$zip_name" reclaimingentropy ui)
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create "$tag" "$zip_name" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Test build: $BRANCH ($short)" \
+            --notes "Automatic test build of $BRANCH at $GITHUB_SHA. Unzip and drop the reclaimingentropy and ui folders into Rain World's mods folder. Replaced on every push to this branch."
