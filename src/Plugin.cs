@@ -36,7 +36,7 @@ public class Plugin : BaseUnityPlugin
 		{
 			Logger.LogError("Reclaiming Entropy failed to initialize: " + e);
 		}
-
+// A RACNDOM CHANGE
 		try
 		{
 			MotherMod.Plugin.OnEnable(Logger);
