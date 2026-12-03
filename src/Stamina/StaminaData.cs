@@ -3,7 +3,7 @@ using RWCustom;
 using SlugBase.SaveData;
 using UnityEngine;
 
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     public class StaminaData
     {
@@ -938,7 +938,7 @@ namespace MotherMod
                 if (loader?.workingTriggers != null && id.Index >= 0 && id.Index < loader.workingTriggers.Length
                     && !loader.workingTriggers[id.Index] && warnedSounds.Add("loaded:" + wantName))
                 {
-                    Plugin.LogSource?.LogWarning($"[Mother][Exh2] feel-audio {tag} sound \"{wantName}\" has no loaded audio (no Sounds.txt entry or file) — it will be silent");
+                    Plugin.l?.LogWarning($"[Mother][Exh2] feel-audio {tag} sound \"{wantName}\" has no loaded audio (no Sounds.txt entry or file) — it will be silent");
                 }
                 em = self.room.PlaySound(id, self.mainBodyChunk, loop: true, vol, 1f);
                 em.requireActiveUpkeep = true;
@@ -975,7 +975,7 @@ namespace MotherMod
                 return id;
             }
             if (warnedSounds.Add(name))
-                Plugin.LogSource?.LogWarning($"[Mother][Exh2] feel-audio {tag} sound \"{name}\" is not a registered SoundID — staying silent");
+                Plugin.l?.LogWarning($"[Mother][Exh2] feel-audio {tag} sound \"{name}\" is not a registered SoundID — staying silent");
             return null;
         }
 

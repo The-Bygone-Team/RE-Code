@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using ReclaimingEntropy.SpecialSlup;
 using RWCustom;
-using The_Matriarch.SpecialSlup;
 using UnityEngine;
 
-namespace The_Matriarch.MouseStuff;
+namespace ReclaimingEntropy.MouseStuff;
 
 public class PupClickableHandler : UpdatableAndDeletable
 {

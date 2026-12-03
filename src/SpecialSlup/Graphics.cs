@@ -4,7 +4,7 @@ using System.Linq;
 using RWCustom;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public class Graphics
 {
@@ -47,12 +47,12 @@ public class Graphics
 	private static void PlayerGraphics_DrawSprites(On.PlayerGraphics.orig_DrawSprites orig, PlayerGraphics self, RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos)
 	{
 		orig(self, sLeaser, rCam, timeStacker, camPos);
-		if (!self.player.IsRESpup() && !(self.player.slugcatStats.name == Plugin.Matri))
+		if (!self.player.IsRESpup() && !(self.player.slugcatStats.name == REnums.Matri))
 		{
 			return;
 		}
 		sLeaser.sprites[3].element = Futile.atlasManager.GetElementWithName(FLUFFYHEAD(sLeaser));
-		if (self.player.slugcatStats.name != Plugin.Matri)
+		if (self.player.slugcatStats.name != REnums.Matri)
 		{
 			for (int i = 0; i < 8; i++)
 			{

@@ -4,7 +4,7 @@ using RWCustom;
 using Smoke;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup.CWTs;
+namespace ReclaimingEntropy.SpecialSlup.CWTs;
 
 public static class CorpseMeltCWT
 {

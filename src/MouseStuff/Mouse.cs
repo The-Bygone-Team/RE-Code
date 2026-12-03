@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace The_Matriarch.MouseStuff;
+namespace ReclaimingEntropy.MouseStuff;
 
 public class Mouse : UpdatableAndDeletable
 {
