@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Noise;
+using ReclaimingEntropy.SpecialSlup.CWTs;
 using RWCustom;
-using The_Matriarch.SpecialSlup.CWTs;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public class Revival : UpdatableAndDeletable
 {

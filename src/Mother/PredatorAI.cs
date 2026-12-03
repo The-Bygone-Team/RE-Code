@@ -1,4 +1,4 @@
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     public static class PredatorAI
     {

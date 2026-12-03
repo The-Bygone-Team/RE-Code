@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     internal static class MotherSprites
     {
@@ -86,7 +86,7 @@ namespace MotherMod
                 string png = AssetManager.ResolveFilePath(path + ".png");
                 if (!File.Exists(png))
                 {
-                    Plugin.LogSource?.LogWarning($"[Mother][Sprites] atlas missing path={path}.png resolved={png}");
+                    Plugin.l?.LogWarning($"[Mother][Sprites] atlas missing path={path}.png resolved={png}");
                     continue;
                 }
 
@@ -97,7 +97,7 @@ namespace MotherMod
                 }
                 catch (System.Exception ex)
                 {
-                    Plugin.LogSource?.LogError($"[Mother][Sprites] atlas load failed path={path} err={ex.Message}");
+                    Plugin.l?.LogError($"[Mother][Sprites] atlas load failed path={path} err={ex.Message}");
                     continue;
                 }
 

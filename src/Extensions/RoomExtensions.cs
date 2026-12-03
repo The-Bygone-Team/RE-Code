@@ -1,7 +1,7 @@
 using MoreSlugcats;
 using UnityEngine;
 
-namespace The_Matriarch.Extensions;
+namespace ReclaimingEntropy.Extensions;
 
 public static class RoomExtensions
 {

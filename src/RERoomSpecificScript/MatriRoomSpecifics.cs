@@ -1,6 +1,6 @@
 using System;
 
-namespace The_Matriarch.RERoomSpecificScript;
+namespace ReclaimingEntropy.RERoomSpecificScript;
 
 public static class MatriRoomSpecifics
 {

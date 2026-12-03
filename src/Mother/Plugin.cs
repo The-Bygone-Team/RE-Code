@@ -3,39 +3,16 @@ using UnityEngine;
 using SlugBase.Features;
 using static SlugBase.Features.FeatureTypes;
 
-namespace MotherMod
+namespace ReclaimingEntropy
 {
-    static class Plugin
+    public partial class Plugin
     {
         public const string BREATH_SOUND = "Mother_Breath_LOOP";
 
-        public static readonly PlayerFeature<MotherConfig> Stamina =
-            new PlayerFeature<MotherConfig>("mother/core", MotherConfig.FromJson);
+        public static readonly PlayerFeature<Mother.MotherConfig> Stamina =
+            new PlayerFeature<Mother.MotherConfig>("mother/core", Mother.MotherConfig.FromJson);
 
         public static readonly GameFeature<float> MeanLizards = GameFloat("motherscug/mean_lizards");
-
-        internal static BepInEx.Logging.ManualLogSource LogSource;
-
-        public static void OnEnable(BepInEx.Logging.ManualLogSource logger)
-        {
-            LogSource = logger;
-
-            if (!ExtEnumBase.TryParse(typeof(SoundID), BREATH_SOUND, false, out _))
-            {
-                new SoundID(BREATH_SOUND, register: true);
-            }
-
-            On.RainWorld.OnModsInit += Extras.WrapInit(LoadResources);
-
-            StaminaSystem.Register();
-            StaminaHud.Register();
-            PredatorAI.Register();
-            MotherSprites.Register();
-            CravingsSystem.Register();
-            On.Lizard.ctor += Lizard_ctor;
-        }
-
-     
 
         private const int VIGNETTE_SIZE = 256;
         private const float VIGNETTE_INNER_CLEAR = 0.45f;
@@ -43,9 +20,9 @@ namespace MotherMod
 
         private static void LoadResources(RainWorld rainWorld)
         {
-            CravingsSystem.LateRegister();
+            Mother.CravingsSystem.LateRegister();
 
-            MotherSprites.LoadAtlases();
+            Mother.MotherSprites.LoadAtlases();
 
             if (Futile.atlasManager.GetAtlasWithName("MotherVignette") != null) return;
 

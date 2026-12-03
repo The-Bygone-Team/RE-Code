@@ -1,4 +1,4 @@
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public static class SlupRegister
 {
