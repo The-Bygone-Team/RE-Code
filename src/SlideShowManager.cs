@@ -7,27 +7,10 @@ public static class SlideShowManager
 {
     public static PlacedObject.Type CutsceneDen = new("mother_cutsceneden", true);
 
-#warning remove this later
-    public static SlideShow.SlideShowID test = new("Intro_Mother");
-
     public static void Register()
     {
         On.DevInterface.ObjectsPage.DevObjectGetCategoryFromPlacedType += ObjectsPage_DevObjectGetCategoryFromPlacedType;
         On.Room.Loaded += Room_Loaded;
-
-#warning remove this
-        On.Player.Update += Player_Update;
-    }
-
-    private static void Player_Update(On.Player.orig_Update orig, Player self, bool eu)
-    {
-        orig(self, eu);
-
-        if (Input.GetKey(KeyCode.Slash) && self.room?.game?.session is StoryGameSession)
-        {
-            Plugin.l.LogInfo("Cutscene test..");
-            InitiateScene(self.room.game, test, "TK_TOP1");
-        }
     }
 
     private static void Room_Loaded(On.Room.orig_Loaded orig, Room self)
@@ -52,6 +35,13 @@ public static class SlideShowManager
     public static void InitiateScene(RainWorldGame game, SlideShow.SlideShowID SlideShowId, string newDen)
     {
         RainWorldGame.ForceSaveNewDenLocation(game, newDen, false);
+        game.manager.nextSlideshow = SlideShowId;
+        game.manager.RequestMainProcessSwitch(ProcessManager.ProcessID.SlideShow);
+    }
+
+    public static void SaveInitiateScene(RainWorldGame game, SlideShow.SlideShowID SlideShowId, string newDen)
+    {
+        RainWorldGame.ForceSaveNewDenLocation(game, newDen, true);
         game.manager.nextSlideshow = SlideShowId;
         game.manager.RequestMainProcessSwitch(ProcessManager.ProcessID.SlideShow);
     }

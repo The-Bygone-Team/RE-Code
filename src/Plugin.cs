@@ -56,6 +56,8 @@ public partial class Plugin : BaseUnityPlugin
 		Content.Register(new Critobs.normalfish.nfCritob());
 		Content.Register(new Critobs.SillyLizard.SillyLizardCritob());
 		GraphicStuff.Rot.Register();
+
+		AntiGravHooks.Register();
 	}
 
     private void EnableMother()
