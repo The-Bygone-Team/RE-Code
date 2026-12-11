@@ -43,14 +43,14 @@ jobs:
         run: dotnet build RE-Code/src/Mother.csproj -c Release
 
       - name: Build UI
-        run: dotnet build UI-Code/src/UI.csproj -c Release
+        run: dotnet build UI-Code/src/UIStuff.csproj -c Release
 
       - name: Assemble mod folders
         shell: pwsh
         run: |
           $mods = @(
             @{ Assets = "RE-assets/reclaimingentropy"; Name = "reclaimingentropy"; Dll = "RE-Code/src/bin/Release/net48/Mother.dll" },
-            @{ Assets = "UI-Assets/ui"; Name = "ui"; Dll = "UI-Code/src/bin/Release/net48/UI.dll" }
+            @{ Assets = "UI-Assets/ui"; Name = "ui"; Dll = "UI-Code/src/bin/Release/net48/UIStuff.dll" }
           )
           foreach ($m in $mods) {
             $out = "artifact/$($m.Name)"
