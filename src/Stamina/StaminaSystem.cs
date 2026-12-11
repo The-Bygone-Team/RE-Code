@@ -64,6 +64,12 @@ namespace MotherMod
                 return;
             }
 
+            if (self.inVoidSea)
+            {
+                d.ResetForVoidSea();
+                d.UpdateSprint(self);
+            }
+
             int preDelay = ReadWaterJumpDelay(self);
 
             var st = self.slugcatStats;
@@ -88,6 +94,8 @@ namespace MotherMod
                 orig(self, eu);
             }
 
+            if (self.inVoidSea) return;
+
             bool boostEdge = preDelay <= 1
                 && ReadWaterJumpDelay(self) > 0
                 && self.animation == Player.AnimationIndex.DeepSwim;
@@ -111,7 +119,7 @@ namespace MotherMod
 
         private static void Player_Jump(On.Player.orig_Jump orig, Player self)
         {
-            if (data.TryGetValue(self, out var d))
+            if (StaminaEnabled(self, out var d))
             {
                 d.NotifyJump(self);
                 d.suppressWallJumpDrain = true;
@@ -125,10 +133,22 @@ namespace MotherMod
             }
         }
 
+        private static bool StaminaEnabled(Player self, out StaminaData d)
+        {
+            if (!data.TryGetValue(self, out d)) return false;
+            if (self.room == null) return false;
+            if (self.inVoidSea)
+            {
+                d.ResetForVoidSea();
+                return false;
+            }
+            return true;
+        }
+
         private static void Player_WallJump(On.Player.orig_WallJump orig, Player self, int direction)
         {
             orig(self, direction);
-            if (data.TryGetValue(self, out var d) && !d.suppressWallJumpDrain)
+            if (StaminaEnabled(self, out var d) && !d.suppressWallJumpDrain)
             {
                 d.NotifyWallJump(self);
             }
@@ -136,7 +156,7 @@ namespace MotherMod
 
         private static void Player_ThrowObject(On.Player.orig_ThrowObject orig, Player self, int grasp, bool eu)
         {
-            if (!data.TryGetValue(self, out var d))
+            if (!StaminaEnabled(self, out var d))
             {
                 orig(self, grasp, eu);
                 return;
@@ -179,7 +199,7 @@ namespace MotherMod
             bool wasDead = self.dead;
             orig(self, source, directionAndMomentum, hitChunk, hitAppendage, type, damage, stunBonus);
 
-            if (!wasDead && !self.dead && self is Player player && data.TryGetValue(player, out var d))
+            if (!wasDead && !self.dead && self is Player player && StaminaEnabled(player, out var d))
             {
                 d.NotifyHit(player, type, damage, stunBonus);
             }
@@ -188,7 +208,7 @@ namespace MotherMod
         private static void Player_ObjectEaten(On.Player.orig_ObjectEaten orig, Player self, IPlayerEdible edible)
         {
             orig(self, edible);
-            if (data.TryGetValue(self, out var d))
+            if (StaminaEnabled(self, out var d))
             {
                 d.NotifyEat(self, edible);
             }
@@ -197,7 +217,7 @@ namespace MotherMod
         private static void Lizard_Bite(On.Lizard.orig_Bite orig, Lizard self, BodyChunk chunk)
         {
             if (chunk?.owner is Player player
-                && data.TryGetValue(player, out var d)
+                && StaminaEnabled(player, out var d)
                 && d.ForcedStunActive
                 && self.lizardParams != null)
             {
