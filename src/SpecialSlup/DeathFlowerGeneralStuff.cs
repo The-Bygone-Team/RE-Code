@@ -5,7 +5,7 @@ using MoreSlugcats;
 using RWCustom;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public class DeathFlowerGeneralStuff
 {

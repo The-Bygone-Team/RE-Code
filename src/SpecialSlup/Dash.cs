@@ -5,7 +5,7 @@ using Noise;
 using RWCustom;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public static class Dash
 {
@@ -21,7 +21,7 @@ public static class Dash
 	{
 		try
 		{
-			if (!(self.slugcatStats.name == Plugin.Matri))
+			if (!(self.slugcatStats.name == REnums.Matri))
 			{
 				return;
 			}

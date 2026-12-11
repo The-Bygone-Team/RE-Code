@@ -1,21 +1,16 @@
-using System;
 using BepInEx;
 using Fisobs.Core;
 using Newtonsoft.Json;
 using RWCustom;
-using The_Matriarch.Critobs.normalfish;
-using The_Matriarch.Critobs.SillyLizard;
-using The_Matriarch.REDebug;
-using The_Matriarch.RERoomSpecificScript;
-using The_Matriarch.SpecialSlup;
+using System;
 
-namespace The_Matriarch;
+namespace ReclaimingEntropy;
 
 [BepInPlugin(MOD_ID, MOD_ID, "0.7.2")]
 [BepInDependency("slime-cubed.slugbase")]
 [BepInDependency("customslugcatutils", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("io.github.dual.fisobs")]
-public class Plugin : BaseUnityPlugin
+public partial class Plugin : BaseUnityPlugin
 {
 	private const string MOD_ID = "reclaimingentropy";
 
@@ -23,13 +18,14 @@ public class Plugin : BaseUnityPlugin
 
 	private bool IsInit = false;
 
-	public static readonly SlugcatStats.Name Matri = new("matriarch");
-
-	public void OnEnable()
+    public void OnEnable()
 	{
 		l = Logger;
-		try
-		{
+
+        On.RainWorld.OnModsInit += RainWorld_OnModsInit;
+
+        try
+        {
 			EnableReclaimingEntropy();
 		}
 		catch (Exception e)
@@ -39,7 +35,7 @@ public class Plugin : BaseUnityPlugin
 
 		try
 		{
-			MotherMod.Plugin.OnEnable(Logger);
+            EnableMother();
 		}
 		catch (Exception e)
 		{
@@ -49,27 +45,58 @@ public class Plugin : BaseUnityPlugin
 
 	private void EnableReclaimingEntropy()
 	{
-		On.RainWorld.OnModsInit += RainWorld_OnModsInit;
-		SaveManager.OnEnable();
-		MatriRoomSpecifics.OnEnable();
-		Saving.OnEnable();
-		DiverControl.OnEnable();
-		SlupAbilities.OnEnable();
-		DebugManager.OnEnable();
-		Graphics.OnEnable();
-		DeathFlowerGeneralStuff.OnEnable();
-		Content.Register(new nfCritob());
-		Content.Register(new SillyLizardCritob());
+		Matriarch.SaveManager.OnEnable();
+		RERoomSpecificScript.MatriRoomSpecifics.OnEnable();
+		SpecialSlup.Saving.OnEnable();
+		SpecialSlup.DiverControl.OnEnable();
+        SpecialSlup.SlupAbilities.OnEnable();
+		REDebug.DebugManager.OnEnable();
+        SpecialSlup.Graphics.OnEnable();
+        SpecialSlup.DeathFlowerGeneralStuff.OnEnable();
+		Content.Register(new Critobs.normalfish.nfCritob());
+		Content.Register(new Critobs.SillyLizard.SillyLizardCritob());
 		GraphicStuff.Rot.Register();
+
+		AntiGravHooks.Register();
 	}
 
-	private void RainWorld_OnModsInit(On.RainWorld.orig_OnModsInit orig, RainWorld self)
+    private void EnableMother()
+    {
+        if (!ExtEnumBase.TryParse(typeof(SoundID), BREATH_SOUND, false, out _))
+        {
+            new SoundID(BREATH_SOUND, register: true);
+        }
+
+        //On.RainWorld.OnModsInit += Extras.WrapInit(LoadResources);
+
+        Mother.StaminaSystem.Register();
+        Mother.StaminaHud.Register();
+        Mother.PredatorAI.Register();
+        Mother.MotherSprites.Register();
+        Mother.CravingsSystem.Register();
+        On.Lizard.ctor += Lizard_ctor;
+        Mother.MotherHooks.Register();
+        Mother.MotherSaveStuff.Register();
+    }
+
+    private void RainWorld_OnModsInit(On.RainWorld.orig_OnModsInit orig, RainWorld self)
 	{
 		orig(self);
 		if (!IsInit)
 		{
 			Log("Reclaiming Entropy has woken up!");
-			IsInit = true;
+            SlideShowManager.Register();
+            IsInit = true;
+
+			try
+			{
+				LoadResources(self);
+				Log("Mother has woken up!");
+			}catch(Exception e)
+			{
+				Debug.LogError("Mother init failed");
+				Debug.LogException(e);
+			}
 		}
 	}
 

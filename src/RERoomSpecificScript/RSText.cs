@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace The_Matriarch.RERoomSpecificScript;
+namespace ReclaimingEntropy.RERoomSpecificScript;
 
 public class RSText : UpdatableAndDeletable
 {
