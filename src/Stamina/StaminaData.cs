@@ -93,6 +93,22 @@ namespace MotherMod
             }
         }
 
+        public void ResetForVoidSea()
+        {
+            if (stamina >= config.StaminaMax && !exhausted && !dangerouslyExhausted && !forcedStun && feelTier == 0) return;
+
+            stamina = config.StaminaMax;
+            exhausted = false;
+            forcedStun = false;
+            dangerouslyExhausted = false;
+            if (spasmer != null && !spasmer.slatedForDeletetion) spasmer.Destroy();
+            spasmer = null;
+            StopFeelAudio("voidsea");
+            feelTier = 0;
+            HeartPhase = 0f;
+        }
+
+
         public bool SpeedScaleActive => sprintActive || SpeedMult < 0.999f;
 
         public float RunSpeedMult => OverexertMoveMult * (sprintActive ? config.SprintRunSpeedMult : 1f);
@@ -528,7 +544,7 @@ namespace MotherMod
             LogDrainEdges(ComposeDrainSig(locoSig, carryTier, pupCarry, sprintDrain), rate);
         }
 
-        private void UpdateSprint(Player self)
+        public void UpdateSprint(Player self)
         {
             bool held = self.input[0].spec;
 
