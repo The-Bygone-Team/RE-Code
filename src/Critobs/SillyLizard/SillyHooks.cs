@@ -1,7 +1,7 @@
 using RWCustom;
 using UnityEngine;
 
-namespace The_Matriarch.Critobs.SillyLizard;
+namespace ReclaimingEntropy.Critobs.SillyLizard;
 
 public sealed class SillyHooks
 {

@@ -8,7 +8,7 @@ using MonoMod.RuntimeDetour.HookGen;
 using RWCustom;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public static class DiverControl
 {
@@ -204,7 +204,7 @@ public static class DiverControl
 
 	private static bool ChecksForFoodMeter(HUD.FoodMeter self, IOwnAHUD owner)
 	{
-		return !self.IsPupFoodMeter && owner is Player && usedD.ContainsKey(owner as Player) && (owner as Player).slugcatStats.name == Plugin.Matri;
+		return !self.IsPupFoodMeter && owner is Player && usedD.ContainsKey(owner as Player) && (owner as Player).slugcatStats.name == REnums.Matri;
 	}
 
 	private static void CheckForEmpty()
@@ -300,7 +300,7 @@ public static class DiverControl
 	private static void DieCase(On.Player.orig_Die orig, Player self)
 	{
 		orig(self);
-		if (self.slugcatStats.name == Plugin.Matri && usedD.ContainsKey(self))
+		if (self.slugcatStats.name == REnums.Matri && usedD.ContainsKey(self))
 		{
 			RESET(self);
 		}
@@ -313,7 +313,7 @@ public static class DiverControl
 	private static void StunCase(On.Player.orig_Stun orig, Player self, int st)
 	{
 		orig(self, st);
-		if (self.slugcatStats.name == Plugin.Matri && usedD.ContainsKey(self) && st > 10)
+		if (self.slugcatStats.name == REnums.Matri && usedD.ContainsKey(self) && st > 10)
 		{
 			usedD.TryGetValue(self, out var value);
 			FixCamera(value);
@@ -327,7 +327,7 @@ public static class DiverControl
 	private static void GrabCase(On.Player.orig_Grabbed orig, Player self, Creature.Grasp grasp)
 	{
 		orig(self, grasp);
-		if (self.slugcatStats.name == Plugin.Matri && usedD.ContainsKey(self) && self.dangerGrasp != null)
+		if (self.slugcatStats.name == REnums.Matri && usedD.ContainsKey(self) && self.dangerGrasp != null)
 		{
 			RESET(self);
 		}

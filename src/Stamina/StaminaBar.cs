@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     public class StaminaBar : HUD.HudPart
     {

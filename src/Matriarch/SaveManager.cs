@@ -1,6 +1,6 @@
 using SlugBase.SaveData;
 
-namespace The_Matriarch;
+namespace ReclaimingEntropy.Matriarch;
 
 public static class SaveManager
 {
@@ -18,7 +18,7 @@ public static class SaveManager
 		{
 			if (game.IsStorySession && game.GetStorySession.saveState.miscWorldSaveData.GetSlugBaseData().TryGet<bool>("matriChieftainKilled", out var ki))
 			{
-				Plugin.Log("Loading slugbase data \"matriChieftainKilled\" : " + ki);
+				Plugin.l.LogMessage("Loading slugbase data \"matriChieftainKilled\" : " + ki);
 				matrikilledchieftain = ki;
 			}
 			else

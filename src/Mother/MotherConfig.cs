@@ -1,9 +1,8 @@
 using System.Globalization;
-using System.Text;
 using SlugBase;
 using UnityEngine;
 
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     public sealed class MotherConfig
     {
@@ -263,7 +262,7 @@ namespace MotherMod
                 if (warnedBandClamp != offending)
                 {
                     warnedBandClamp = offending;
-                    Plugin.LogSource?.LogWarning(
+                    Plugin.l?.LogWarning(
                         $"[Mother][Config] overexert_exit clamped to {c.OverexertExit} (enter/exit was {offending}; exit must be > enter)");
                 }
             }
@@ -351,7 +350,7 @@ namespace MotherMod
                     && warnedEmptyMode != rawMode)
                 {
                     warnedEmptyMode = rawMode;
-                    Plugin.LogSource?.LogWarning(
+                    Plugin.l?.LogWarning(
                         $"[Mother][Config] exhaustion_empty_mode \"{rawMode}\" not recognized — using \"stun\" (expected \"stun\" or \"collapse\")");
                 }
                 c.ExhaustionEmptyMode = "stun";
@@ -366,7 +365,7 @@ namespace MotherMod
                 if (warnedStunFeedClamp != offendingFeed)
                 {
                     warnedStunFeedClamp = offendingFeed;
-                    Plugin.LogSource?.LogWarning(
+                    Plugin.l?.LogWarning(
                         $"[Mother][Config] stun_feed_per_frame clamped to 11 (was {offendingFeed}; the Stunned threshold is stun >= 10)");
                 }
             }
@@ -379,7 +378,7 @@ namespace MotherMod
                 if (warnedEarlyBirthLimit != rawLimit)
                 {
                     warnedEarlyBirthLimit = rawLimit;
-                    Plugin.LogSource?.LogWarning(
+                    Plugin.l?.LogWarning(
                         $"[Mother][Config] early_birth_limit clamped to 1 (was {rawLimit}; below 1 would end the campaign on the first dangerous exhaustion)");
                 }
                 rawLimit = 1;
@@ -400,7 +399,7 @@ namespace MotherMod
                 if (!known && warnedEndMode != rawEndMode)
                 {
                     warnedEndMode = rawEndMode;
-                    Plugin.LogSource?.LogWarning(
+                    Plugin.l?.LogWarning(
                         $"[Mother][Config] early_birth_end_mode \"{rawEndMode}\" not recognized — using \"scene\" (expected \"scene\" or \"off\")");
                 }
                 c.EarlyBirthEndMode = "scene";

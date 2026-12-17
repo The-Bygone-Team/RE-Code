@@ -1,4 +1,4 @@
-namespace The_Matriarch.RERoomSpecificScript;
+namespace ReclaimingEntropy.RERoomSpecificScript;
 
 public class MatriSpawn : UpdatableAndDeletable
 {

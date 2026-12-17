@@ -7,7 +7,7 @@ using Fisobs.Sandbox;
 using RWCustom;
 using UnityEngine;
 
-namespace The_Matriarch.Critobs.normalfish;
+namespace ReclaimingEntropy.Critobs.normalfish;
 
 public sealed class nfCritob : Critob
 {

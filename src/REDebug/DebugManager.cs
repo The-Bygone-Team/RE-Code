@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace The_Matriarch.REDebug;
+namespace ReclaimingEntropy.REDebug;
 
 public class DebugManager
 {

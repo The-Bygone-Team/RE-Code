@@ -1,8 +1,8 @@
+using ReclaimingEntropy.SpecialSlup;
 using RWCustom;
-using The_Matriarch.SpecialSlup;
 using UnityEngine;
 
-namespace The_Matriarch.REDebug;
+namespace ReclaimingEntropy.REDebug;
 
 public class DebugPage : CosmeticSprite
 {

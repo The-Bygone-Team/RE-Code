@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using MonoMod.RuntimeDetour;
 using MoreSlugcats;
-using The_Matriarch.MouseStuff;
-using The_Matriarch.REDebug;
-using The_Matriarch.SpecialSlup.CWTs;
+using ReclaimingEntropy.MouseStuff;
+using ReclaimingEntropy.REDebug;
+using ReclaimingEntropy.SpecialSlup.CWTs;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public class SlupAbilities : UpdatableAndDeletable
 {
@@ -204,13 +204,13 @@ public class SlupAbilities : UpdatableAndDeletable
 	{
 		public static void CraftCheck(Player self)
 		{
-			if (self.slugcatStats.name == SlupRegister.Morti || (DebugManager.dP != null && self.slugcatStats.name == Plugin.Matri))
+			if (self.slugcatStats.name == SlupRegister.Morti || (DebugManager.dP != null && self.slugcatStats.name == REnums.Matri))
 			{
 				if ((self.slugcatStats.name == SlupRegister.Morti || DebugManager.dP.enableMatriCraft) && self.GetVal() == null)
 				{
 					MortiCraftValues.MCValues.Add(self, new MortiCraftValues.MCV());
 				}
-				if (self.slugcatStats.name == Plugin.Matri && !DebugManager.dP.enableMatriCraft && self.GetVal() != null)
+				if (self.slugcatStats.name == REnums.Matri && !DebugManager.dP.enableMatriCraft && self.GetVal() != null)
 				{
 					MortiCraftValues.MCValues.Remove(self);
 				}
@@ -245,7 +245,7 @@ public class SlupAbilities : UpdatableAndDeletable
 		public static Hook voidSpawnHook = new(typeof(SaveState).GetProperty("CanSeeVoidSpawn").GetGetMethod(), (hook_CanSeeVoidSpawn)((orig, self) =>
 		{
 			bool flag = orig(self);
-			if (!flag && self.saveStateNumber == Plugin.Matri)
+			if (!flag && self.saveStateNumber == REnums.Matri)
 			{
 				flag = true;
 			}
@@ -255,7 +255,7 @@ public class SlupAbilities : UpdatableAndDeletable
 		public static void GrabObject(On.Player.orig_SlugcatGrab orig, Player self, PhysicalObject obj, int graspUsed)
 		{
 			bool flag = false;
-			if (self.slugcatStats.name == Plugin.Matri && obj is Spear && (obj as Spear).bugSpear && obj.WasJustReleased())
+			if (self.slugcatStats.name == REnums.Matri && obj is Spear && (obj as Spear).bugSpear && obj.WasJustReleased())
 			{
 				flag = true;
 			}
@@ -274,7 +274,7 @@ public class SlupAbilities : UpdatableAndDeletable
 		{
 			try
 			{
-				if (self.slugcatStats.name == Plugin.Matri && obj != self)
+				if (self.slugcatStats.name == REnums.Matri && obj != self)
 				{
 					if (obj is Weapon && obj is Spear)
 					{
@@ -298,7 +298,7 @@ public class SlupAbilities : UpdatableAndDeletable
 			bool flag = orig(self, obj);
 			try
 			{
-				if (self.slugcatStats.name == Plugin.Matri && obj is Spear && (obj as Spear).stuckInWall.HasValue && !flag)
+				if (self.slugcatStats.name == REnums.Matri && obj is Spear && (obj as Spear).stuckInWall.HasValue && !flag)
 				{
 					if (self.grasps.Where(g => g?.grabbed == obj).Count() != 0 || self.spearOnBack.spear == obj)
 					{
@@ -360,12 +360,12 @@ public class SlupAbilities : UpdatableAndDeletable
 		orig(self, eu);
 		try
 		{
-			if (self == null || (!(self.slugcatStats.name == Plugin.Matri) && !self.IsRESpup()))
+			if (self == null || (!(self.slugcatStats.name == REnums.Matri) && !self.IsRESpup()))
 			{
 				return;
 			}
 			MortiAbilities.CraftCheck(self);
-			if (self.dead && self.slugcatStats.name != Plugin.Matri)
+			if (self.dead && self.slugcatStats.name != REnums.Matri)
 			{
 				if (!CorpseMeltCWT.corpseMeltCWT.TryGetValue(self, out var _))
 				{
@@ -378,7 +378,7 @@ public class SlupAbilities : UpdatableAndDeletable
 			}
 			try
 			{
-				if (self.slugcatStats.name == Plugin.Matri)
+				if (self.slugcatStats.name == REnums.Matri)
 				{
 					if (self.wantToJump == 0 && self.input[0].spec && !self.input[1].spec && !DiverControl.usedD.ContainsKey(self) && DiverControl.DD.Count > 0 && DiverControl.currentSetTo != DiverControl.DD[DiverControl.DD.Count - 1].abstractCreature && DiverControl.delaytime <= 0)
 					{

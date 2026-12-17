@@ -1,9 +1,10 @@
 ﻿using MoreSlugcats;
+using ReclaimingEntropy.Matriarch;
 using RWCustom;
 using SlugBase.SaveData;
 using UnityEngine;
 
-namespace The_Matriarch.RERoomSpecificScript;
+namespace ReclaimingEntropy.RERoomSpecificScript;
 
 public class THRONE : UpdatableAndDeletable
 {

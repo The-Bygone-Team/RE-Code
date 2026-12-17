@@ -1,11 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net48</TargetFramework>
         <LangVersion>12</LangVersion>
         <DebugType>portable</DebugType>
-        <AssemblyName>Mother</AssemblyName>
-        <RootNamespace>MotherMod</RootNamespace>
+        <AssemblyName>ReclaimingEntropy</AssemblyName>
+        <RootNamespace>ReclaimingEntropy</RootNamespace>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     </PropertyGroup>

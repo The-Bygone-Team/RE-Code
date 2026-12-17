@@ -1,4 +1,4 @@
-namespace The_Matriarch.Critobs;
+namespace ReclaimingEntropy.Critobs;
 
 public static class CreatureTemplateType
 {

@@ -1,12 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Text.RegularExpressions;
 using RWCustom;
-using The_Matriarch.Extensions;
-using The_Matriarch.SpecialSlup.CWTs;
+using ReclaimingEntropy.Extensions;
+using ReclaimingEntropy.SpecialSlup.CWTs;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public class Saving
 {
@@ -69,7 +68,7 @@ public class Saving
 		{
 			SetOrRemoveSSpup(self.slugcatStats.name.ToString(), self, remove: false);
 		}
-		if (self.room != null && self.room.world.game.InClosingShelter() && !inShelter && (self.slugcatStats.name == SlupRegister.Diver || self.slugcatStats.name == SlupRegister.Pyro || self.slugcatStats.name == SlupRegister.Morti || self.slugcatStats.name == Plugin.Matri) && !reqWithPlayer.Contains(self.abstractCreature))
+		if (self.room != null && self.room.world.game.InClosingShelter() && !inShelter && (self.slugcatStats.name == SlupRegister.Diver || self.slugcatStats.name == SlupRegister.Pyro || self.slugcatStats.name == SlupRegister.Morti || self.slugcatStats.name == REnums.Matri) && !reqWithPlayer.Contains(self.abstractCreature))
 		{
 			KarmaFlowerOrPupExists(end: true, self.abstractCreature);
 		}
@@ -175,10 +174,10 @@ public class Saving
 		orig(self, s);
 		try
 		{
-			string[] array = Regex.Split(s, "<mpdA>");
+			string[] array = s.Split(["<mpdA>"], StringSplitOptions.None);
 			for (int i = 0; i < array.Length; i++)
 			{
-				string[] array3 = Regex.Split(array[i], "<mpdB>");
+				string[] array3 = array[i].Split(["<mpdB>"], StringSplitOptions.None);
 				if (array3.Length > 1)
 				{
 					string[] array4 = array3[1].Split(new char[1] { '.' });
@@ -319,7 +318,7 @@ public class Saving
 			}
 			for (int i = 0; i < s.Length - 1; i++)
 			{
-				string[] array = Regex.Split(s[i], "<cC>");
+				string[] array = s[i].Split(["<cC>"], StringSplitOptions.None);
 				if (array[0] == "SPup")
 				{
 					switch (array[1])

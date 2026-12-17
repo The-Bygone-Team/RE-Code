@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using MoreSlugcats;
 
-namespace The_Matriarch.SpecialSlup.CWTs;
+namespace ReclaimingEntropy.SpecialSlup.CWTs;
 
 public static class PlayerStateExtensions
 {

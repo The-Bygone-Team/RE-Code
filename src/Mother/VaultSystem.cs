@@ -4,7 +4,7 @@ using MoreSlugcats;
 using RWCustom;
 using UnityEngine;
 
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     public sealed class VaultSystem
     {

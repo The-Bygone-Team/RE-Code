@@ -1,9 +1,9 @@
 using System;
 using MoreSlugcats;
-using The_Matriarch.SpecialSlup;
-using The_Matriarch.SpecialSlup.CWTs;
+using ReclaimingEntropy.SpecialSlup;
+using ReclaimingEntropy.SpecialSlup.CWTs;
 
-namespace The_Matriarch.RERoomSpecificScript;
+namespace ReclaimingEntropy.RERoomSpecificScript;
 
 public class SlupEntity : UpdatableAndDeletable
 {

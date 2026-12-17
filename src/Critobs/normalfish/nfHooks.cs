@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace The_Matriarch.Critobs.normalfish;
+namespace ReclaimingEntropy.Critobs.normalfish;
 
 public sealed class nfHooks
 {

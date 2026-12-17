@@ -2,7 +2,7 @@
 using MonoMod.Cil;
 using UnityEngine;
 
-namespace The_Matriarch.GraphicStuff;
+namespace ReclaimingEntropy.GraphicStuff;
 
 public static class Rot
 {
@@ -21,7 +21,7 @@ public static class Rot
             c.Emit(OpCodes.Ldarg_3);
             c.EmitDelegate<RotColorHandler>(static delegate (Color rippleColor, DangleFruit self, RoomPalette palette)
             {
-                return (self.room?.world?.region.name == "MO") ? palette.texture.GetPixel(31, 5) : rippleColor;
+                return self.room?.world?.region.name == "MO" ? palette.texture.GetPixel(31, 5) : rippleColor;
             });
         }
         catch(System.Exception ex)

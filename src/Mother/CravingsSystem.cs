@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace MotherMod
+namespace ReclaimingEntropy.Mother
 {
     public static class CravingsSystem
     {
@@ -36,11 +36,11 @@ namespace MotherMod
 
                 On.HUD.HUD.ctor += HUD_ctor;
 
-                Plugin.LogSource.LogInfo("Cravings applied");
+                Plugin.l.LogInfo("Cravings applied");
             }
             catch(System.Exception ex)
             {
-                Plugin.LogSource.LogError("Cravings Register FAILED\n" + ex);
+                Plugin.l.LogError("Cravings Register FAILED\n" + ex);
             }
         }
 
@@ -48,7 +48,7 @@ namespace MotherMod
         {
             orig(self, fContainers, rainWorld, owner);
 
-            if (owner is Player player && player.abstractCreature.world.game.session is StoryGameSession session && session.characterStats.name == MotherEnums.Mother)
+            if (owner is Player player && player.abstractCreature.world.game.session is StoryGameSession session && session.characterStats.name == REnums.Mother)
             {
                 self.parts.Add(new CravingsUI(self, fContainers[1]));
             }
@@ -60,10 +60,10 @@ namespace MotherMod
             {
                 RegisterObjects();
                 RegisterMeat();
-                Plugin.LogSource.LogInfo("Cravings registered");
+                Plugin.l.LogInfo("Cravings registered");
             }catch(System.Exception ex)
             {
-                Plugin.LogSource.LogError("Cravings Late Register FAILED\n" + ex);
+                Plugin.l.LogError("Cravings Late Register FAILED\n" + ex);
             }
         }
 
@@ -78,7 +78,7 @@ namespace MotherMod
                     AbstractPhysicalObject.AbstractObjectType type = new(op[0].Trim());
                     if (type.index == -1)
                     {
-                        Plugin.LogSource.LogDebug($"Food object craving does not exists (missing mod or dlc?): {op[0].Trim()}");
+                        Plugin.l.LogDebug($"Food object craving does not exists (missing mod or dlc?): {op[0].Trim()}");
                         continue;
                     }
                     PossibleCravings.Add(type);
@@ -86,12 +86,12 @@ namespace MotherMod
                     {
                         CravingsMultipliers[type] = cMul;
                     }
-                    Plugin.LogSource.LogDebug($"Registered object craving: {type.value}");
+                    Plugin.l.LogDebug($"Registered object craving: {type.value}");
                 }
             }
             else
             {
-                Plugin.LogSource.LogDebug("object craving list not found");
+                Plugin.l.LogDebug("object craving list not found");
             }
         }
         public static void RegisterMeat()
@@ -105,7 +105,7 @@ namespace MotherMod
                     CreatureTemplate.Type type = new(op[0].Trim());
                     if (type.index == -1)
                     {
-                        Plugin.LogSource.LogDebug($"Meat craving does not exists (missing mod or dlc?): {op[0].Trim()}");
+                        Plugin.l.LogDebug($"Meat craving does not exists (missing mod or dlc?): {op[0].Trim()}");
                         continue;
                     }
                     PossibleCravings.Add(type);
@@ -113,18 +113,18 @@ namespace MotherMod
                     {
                         CravingsMultipliers[type] = cMul;
                     }
-                    Plugin.LogSource.LogDebug($"Registered meat craving: {type.value}");
+                    Plugin.l.LogDebug($"Registered meat craving: {type.value}");
                 }
             }
             else
             {
-                Plugin.LogSource.LogDebug($"meat craving list not found");
+                Plugin.l.LogDebug($"meat craving list not found");
             }
         }
 
         private static int SlugcatStats_NourishmentOfObjectEaten(On.SlugcatStats.orig_NourishmentOfObjectEaten orig, SlugcatStats.Name slugcatIndex, IPlayerEdible eatenobject)
         {
-            if (slugcatIndex == MotherEnums.Mother &&
+            if (slugcatIndex == REnums.Mother &&
                 ((eatenobject is Creature crit && crit.Template.type == Craving as CreatureTemplate.Type)
                 || (eatenobject as PhysicalObject).abstractPhysicalObject.type == Craving as AbstractPhysicalObject.AbstractObjectType))
             {
@@ -138,7 +138,7 @@ namespace MotherMod
 
         public static float MeatMultiplierHK(orig_GetMeatMultiplier orig, SlugBase.DataTypes.Diet diet, Player player, Creature crit)
         {
-            if (player.slugcatStats.name == MotherEnums.Mother && crit.Template.type == Craving as CreatureTemplate.Type)
+            if (player.slugcatStats.name == REnums.Mother && crit.Template.type == Craving as CreatureTemplate.Type)
             {
                 return orig(diet, player, crit) * Multiplier;
             }
@@ -161,7 +161,7 @@ namespace MotherMod
         {
             orig(self, saveStateNumber, game);
             int cravingcount = PossibleCravings.Count;
-            if (self.characterStats.name == MotherEnums.Mother && cravingcount > 0)
+            if (self.characterStats.name == REnums.Mother && cravingcount > 0)
             {
 
                 DeathPersistentSaveData dpsd = self.saveState.deathPersistentSaveData;
@@ -196,7 +196,7 @@ namespace MotherMod
                             {
                                 Multiplier = DefaultMultiplier;
                             }
-                            Plugin.LogSource.LogDebug($"Current food craving: {Craving.value}");
+                            Plugin.l.LogDebug($"Current food craving: {Craving.value}");
                             return;
                         }
                     }
@@ -208,7 +208,7 @@ namespace MotherMod
                         {
                             Multiplier = DefaultMultiplier;
                         }
-                        Plugin.LogSource.LogDebug($"Current food craving: {Craving.value}");
+                        Plugin.l.LogDebug($"Current food craving: {Craving.value}");
                         return;
                     }
                 }
@@ -227,7 +227,7 @@ namespace MotherMod
                 slugbasedata.Set(LASTMOTHERCRAVINGS, lastcravings);
                 slugbasedata.Set(MOTHERPREVCYCLE, dpsd.survives);
 
-                Plugin.LogSource.LogDebug($"Current food craving: {Craving.value}");
+                Plugin.l.LogDebug($"Current food craving: {Craving.value}");
             }
         }
 

@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using MoreSlugcats;
+using ReclaimingEntropy.Critobs;
+using ReclaimingEntropy.Extensions;
+using ReclaimingEntropy.SpecialSlup.CWTs;
 using RWCustom;
-using The_Matriarch.Critobs;
-using The_Matriarch.Extensions;
-using The_Matriarch.SpecialSlup.CWTs;
 using UnityEngine;
 
-namespace The_Matriarch.SpecialSlup;
+namespace ReclaimingEntropy.SpecialSlup;
 
 public class MortiCraft
 {

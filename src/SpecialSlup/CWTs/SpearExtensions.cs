@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace The_Matriarch.SpecialSlup.CWTs;
+namespace ReclaimingEntropy.SpecialSlup.CWTs;
 
 public static class SpearExtensions
 {
