@@ -20,7 +20,7 @@ public static class AntiGravHooks
             c.Emit(OpCodes.Ldarg_0);
             c.EmitDelegate<Func<int, AntiGravity.BrokenAntiGravity, int>>(static delegate (int orig, AntiGravity.BrokenAntiGravity self)
             {
-                if(self.game.world is World wr && string.Equals(wr.name, "FD", StringComparison.OrdinalIgnoreCase))
+                if(self.game.world is World wr && string.Equals(wr.name, "REMS", StringComparison.OrdinalIgnoreCase))
                 {
                     return UnityEngine.Random.Range(120, 401);
                 }

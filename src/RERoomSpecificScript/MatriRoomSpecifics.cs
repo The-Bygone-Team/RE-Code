@@ -17,7 +17,7 @@ public static class MatriRoomSpecifics
 			string name = room.abstractRoom.name;
 			if ((room.game.session is StoryGameSession) && room != null)
 			{
-				if (room.game.IsStorySession && name == "MO_SCTHRONE")
+				if (room.game.IsStorySession && name == "RECL_SCTHRONE")
 				{
 					room.AddObject(new THRONE(room));
 					goto RETURN;
@@ -25,25 +25,25 @@ public static class MatriRoomSpecifics
 
 				if (room.game.GetStorySession.characterStats.name.value == "matriarch" && room.game.rainWorld.progression.currentSaveState.cycleNumber == 0 && room.abstractRoom.firstTimeRealized)
 				{
-					if (name == "AQ_BEACH3" && room.game.GetStorySession.saveState.denPosition == "AQ_BEACH3")
+					if (name == "RESB_BEACH3" && room.game.GetStorySession.saveState.denPosition == "RESB_BEACH3")
 					{
 						room.AddObject(new MatriSpawn(room));
 					}
-					if (name == "AQ_BEACH3")
+					if (name == "RESB_BEACH3")
 					{
 						room.AddObject(new SlupEntity(room));
 					}
 #warning refactor this decompilation shit soon
-					if ((name != "AQ_BEACH2" || room.game.cameras[0].currentCameraPosition != 1) && (name != "AQ_BEACH1" || room.game.cameras[0].currentCameraPosition != 3))
+					if ((name != "RESB_BEACH2" || room.game.cameras[0].currentCameraPosition != 1) && (name != "RESB_BEACH1" || room.game.cameras[0].currentCameraPosition != 3))
 					{
 						switch (name)
 						{
-							case "AQ_TUTORIAL1":
-							case "AQ_TUTORIAL2":
-							case "AQ_TUTORIAL3":
+							case "RESB_TUTORIAL1":
+							case "RESB_TUTORIAL2":
+							case "RESB_TUTORIAL3":
 								goto ADDTEXT;
 						}
-						if (name != "AQ_TUTORIAL4")
+						if (name != "RESB_TUTORIAL4")
 						{
 							goto RETURN;
 						}

@@ -18,7 +18,7 @@ public class RSText : UpdatableAndDeletable
 	private static Dictionary<string, TutorialMessage[]> TutorialMessageDictionary = new()
     {
 		{
-			"AQ_BEACH2",
+            "RESB_BEACH2",
 			new TutorialMessage[2]
 			{
 				new("Your children are also your comrades in your expedition.", 40, 400),
@@ -26,14 +26,14 @@ public class RSText : UpdatableAndDeletable
 			}
 		},
 		{
-			"AQ_BEACH1",
+            "RESB_BEACH1",
 			new TutorialMessage[1]
 			{
 				new("It is highly recommended to take the upper path in the next room, which continues the tutorial.", 50, 400)
 			}
 		},
 		{
-			"AQ_TUTORIAL1",
+            "RESB_TUTORIAL1",
 			new TutorialMessage[2]
 			{
 				new("Click on your young or their food indicator to select them. Then press the jump button to direct them to the location of the cursor.", 30, 400),
@@ -41,7 +41,7 @@ public class RSText : UpdatableAndDeletable
 			}
 		},
 		{
-			"AQ_TUTORIAL2",
+            "RESB_TUTORIAL2",
 			new TutorialMessage[2]
 			{
 				new("To direct one of your young to follow you or to cancel an order, click on them (or their food indicator) and double-tap either jump, throw, or grab.", 40, 400),
@@ -49,7 +49,7 @@ public class RSText : UpdatableAndDeletable
 			}
 		},
 		{
-			"AQ_TUTORIAL3",
+            "RESB_TUTORIAL3",
 			new TutorialMessage[5]
 			{
 				new("You can also press the throw button after selecting a pup to attack any creature at the location of the cursor.", 40, 400),
@@ -60,7 +60,7 @@ public class RSText : UpdatableAndDeletable
 			}
 		},
 		{
-			"AQ_TUTORIAL4",
+            "RESB_TUTORIAL4",
 			new TutorialMessage[3]
 			{
 				new("Select a pup and press the grab button to direct them to retrieve the item at the location of your cursor. They will then bring that item back to you.", 40, 400),
